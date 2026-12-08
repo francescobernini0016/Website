@@ -1,407 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Francesco Bernini - Designer</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="favicon.png">
-</head>
-
-<body>
-
-  <div id="floating-hero" class="sticky-note" style="--note-color: #f1f1f1;">
-    <div class="note-title">Francesco Bernini</div>
-    <div class="note-body">
-      <section id="bio">
-        <p>Is a designer based in Italy, graduated in Graphic Design and Visual Communication at
-          ISIA
-          Urbino. His practice focuses on the application of experimental typography across editorial production,
-          physical media, visual and web design. A lifelong interest in music has developed into a keen eye for
-          contemporary experimentations that lingers the realms of sound and visual culture. He's also rarely seen
-          without a hat, for some reason.</p>
-      </section>
-      <section id="contact">
-        <p><a href="mailto:fra00016@gmail.com">fra00016@gmail.com</a>
-          <br><a href="tel:+393774543562">+39 3774543562</a>
-          <br><a href="https://instagram.com/the.salmone" target="_blank">Instagram</a>
-          <br><a href="https://typo.social/@the_salmone" target="_blank" rel="me">Mastodon</a>
-        </p>
-      </section>
-    </div>
-  </div>
-
-  <div id="floating-index">
-    <div class="card-header">
-      <h1 id="index-title-toggle">INDEX</h1>
-      <button class="box-expand-btn" id="index-expand-btn" aria-label="Toggle index">...</button>
-    </div>
-    <div class="box-content collapsed" id="index-list-container">
-      <div id="index-content"></div>
-    </div>
-  </div>
-
-  <section id="hero">
-    <div id="hero-bg">
-      <div id="hero-bg-bio">
-        <p>Francesco Bernini is a designer based in Italy, graduated in Graphic Design and Visual Communication at ISIA Urbino.</p>
-        <p>His practice focuses on the application of experimental typography across editorial production, physical media, visual and web design.</p>
-        <p>A lifelong interest in music has developed into a keen eye for contemporary experimentations that lingers the realms of sound and visual culture. He's also rarely seen without a hat, for some reason.</p>
-      </div>
-      <div id="hero-bg-contacts">
-        <a href="mailto:fra00016@gmail.com">fra00016@gmail.com</a>
-        <a href="https://instagram.com/the.salmone" target="_blank">Instagram</a>
-        <a href="https://typo.social/@the_salmone" target="_blank" rel="me">Mastodon</a>
-        <a href="tel:+393774543562">+39 3774543562</a>
-      </div>
-    </div>
-    <main>
-      <div class="gallery">
-
-        <!-- Sticky Note: Recipe -->
-        <div class="draggable sticky-note sticky-recipe" style="top: 8%; left: 8%; --note-color: #FFF9C4;">
-          <div class="note-header-row">
-            <button class="gallery-nav-btn recipe-prev" aria-label="Previous recipe">&larr;</button>
-            <div class="note-title recipe-name-title">Stufato di Legumi</div>
-            <button class="gallery-nav-btn recipe-next" aria-label="Next recipe">&rarr;</button>
-          </div>
-          <div class="note-body">
-            <div class="recipe-slide" data-recipe="Stufato di Legumi">
-              <p><strong>Ingredienti (per 2 persone):</strong></p>
-              <ul>
-                <li><strong>Olio EVO:</strong> 40 ml</li>
-                <li><strong>Cipolla:</strong> 1 grossa</li>
-                <li><strong>Spezie:</strong> 1 cucchiaino di cumino, &frac12; di zenzero, 2 di curcuma, 1 puntina di cannella</li>
-                <li><strong>Aglio:</strong> 1 spicchio</li>
-                <li><strong>Pasta di peperoncino:</strong> &frac12; cucchiaino</li>
-                <li><strong>Fagioli rossi:</strong> 200 g</li>
-                <li><strong>Ceci:</strong> 200 g</li>
-                <li><strong>Prugne della California:</strong> 5 o 6</li>
-                <li><strong>Acqua:</strong> &frac12; bicchiere</li>
-                <li><strong>Condimenti:</strong> sale, pepe, scorza di limone q.b.</li>
-              </ul>
-              <p><strong>Procedimento:</strong></p>
-              <ol>
-                <li>Cipolla a fette in casseruola con olio e spezie. Aggiungere sale subito.</li>
-                <li>Aglio tritato + pasta di peperoncino. Tostare ~1 min.</li>
-                <li>Aggiungere ceci, fagioli, acqua di cottura, prugne a pezzetti e acqua.</li>
-                <li>Cuocere ~10 min a fuoco medio fino a crema densa.</li>
-                <li>Impiattare con prugne intere e scorza di limone.</li>
-              </ol>
-            </div>
-            <div class="recipe-slide" data-recipe="Panelle" style="display:none">
-              <p><strong>Ingredienti (per circa 40 panelle):</strong></p>
-              <ul>
-                <li><strong>Farina di ceci:</strong> 500 g</li>
-                <li><strong>Acqua:</strong> circa 1,4 litri</li>
-                <li><strong>Sale fino:</strong> 20 g</li>
-                <li><strong>Prezzemolo:</strong> un ciuffo</li>
-                <li><strong>Olio di semi:</strong> q.b. per friggere</li>
-                <li><em>(Opzionale)</em> <strong>Pane:</strong> panini morbidi (tipo vastedda o con semi) per servire</li>
-              </ul>
-              <p><strong>Procedimento:</strong></p>
-              <ol>
-                <li><strong>Miscelazione:</strong> In una pentola capiente, mescola la farina di ceci e il sale a secco. Aggiungi l&rsquo;acqua poco alla volta mescolando con una frusta per evitare grumi, fino a ottenere un composto liquido ma che &ldquo;fila&rdquo;.</li>
-                <li><strong>Cottura:</strong> Cuoci mescolando sempre. Quando la farina inizia ad addensarsi, mescola con energia per evitare che si attacchi. Cuoci per circa 30 minuti fino a ottenere un composto denso e omogeneo. A fine cottura, aggiungi il prezzemolo tritato.</li>
-                <li><strong>Formatura:</strong> Stendi l&rsquo;impasto ancora caldo su un piano di marmo (o una teglia rovesciata) con una spatola, a uno spessore di 4&ndash;5 mm. Lascia raffreddare leggermente, quindi taglia in rettangoli.</li>
-                <li><strong>Frittura:</strong> Friggi in abbondante olio caldo per circa 3 minuti, girando finché non sono dorate e croccanti.</li>
-                <li><strong>Servizio:</strong> Scola su carta assorbente e servi ben calde, da sole o nel classico panino (&ldquo;pane e panelle&rdquo;).</li>
-              </ol>
-            </div>
-            <div class="recipe-slide" data-recipe="Kryddad Dadelkaka" style="display:none">
-              <p><strong>Ingredienti (tortiera da 20 cm):</strong></p>
-              <ul>
-                <li><strong>Farina 00:</strong> 120 g</li>
-                <li><strong>Farina di segale:</strong> 80 g</li>
-                <li><strong>Datteri medjoul:</strong> 90 g</li>
-                <li><strong>Lievito per dolci:</strong> 2 g</li>
-                <li><strong>Bicarbonato di sodio:</strong> 1 g</li>
-                <li><strong>Olio di semi di mais:</strong> 90 ml</li>
-                <li><strong>Zucchero di canna Demerara:</strong> 60 g</li>
-                <li><strong>Zucchero bianco:</strong> 30 g</li>
-                <li><strong>Uova:</strong> 2</li>
-                <li><strong>Cannella in polvere:</strong> 2 g</li>
-                <li><strong>Cardamomo verde in polvere:</strong> 2 g</li>
-                <li><strong>Vaniglia:</strong> 1 stecca</li>
-                <li><strong>Sale fino:</strong> &frac12; cucchiaino</li>
-              </ul>
-              <p><strong>Procedimento</strong> — forno a 175&deg;C:</p>
-              <ol>
-                <li>Ungete e infarinate il fondo della tortiera.</li>
-                <li>Mettete i datteri con il bicarbonato in una ciotola, coprite con acqua bollente e lasciate riposare 30 min. Scolate e tenete da parte.</li>
-                <li>In una ciotola grande, mescolate sale, lievito, cannella, cardamomo, farina 00 e farina di segale.</li>
-                <li>In un&rsquo;altra ciotola, sbattete i due zuccheri, i semi di vaniglia, l&rsquo;olio e le uova.</li>
-                <li>Unite le farine al composto umido, mescolate bene, poi incorporate i datteri tagliati a pezzi.</li>
-                <li>Versate nella tortiera, livellate e cuocete 40&ndash;45 min.</li>
-                <li>Lasciate raffreddare prima di sformare. Ottima servita con caramello salato.</li>
-              </ol>
-            </div>
-            <div class="recipe-slide" data-recipe="Torta Vegana alla Farina di Nocciole" style="display:none">
-              <p><strong>Ingredienti:</strong></p>
-              <ul>
-                <li><strong>Farina tipo 2:</strong> 150 g</li>
-                <li><strong>Farina di nocciole tostate:</strong> 150 g</li>
-                <li><strong>Olio di girasole deodorato</strong> (o di mais): q.b.</li>
-                <li><strong>Sciroppo d&rsquo;agave:</strong> q.b.</li>
-                <li><strong>Scorza di limone:</strong> q.b.</li>
-                <li><strong>Vaniglia in polvere:</strong> q.b.</li>
-                <li><strong>Lievito:</strong> &frac12; bustina</li>
-                <li><strong>Marmellata:</strong> q.b.</li>
-              </ul>
-              <p><strong>Procedimento</strong> — forno a 165&deg;C:</p>
-              <ol>
-                <li>Mescola le farine, il lievito, la vaniglia e la scorza di limone. Aggiungi l&rsquo;olio e lo sciroppo d&rsquo;agave fino a ottenere un impasto compatto.</li>
-                <li>Stendi met&agrave; dell&rsquo;impasto nella teglia.</li>
-                <li>Distribuisci uno strato generoso di marmellata.</li>
-                <li>Copri con la met&agrave; di impasto rimasta.</li>
-                <li>Inforna subito a 165&deg;C fino a doratura.</li>
-              </ol>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sticky Note: Cars -->
-        <div class="draggable sticky-note" style="top: 15%; left: 55%; --note-color: #E3F2FD;">
-          <div class="note-title"><pre style="font-family: monospace; font-size: 0.455em; line-height: 1.3; margin: 0 auto; display: inline-block; text-align: left;">  ______
- /|_||_\`.__
-(   _    _ _\
-=`-(_)--(_)-'</pre></div>
-          <div class="note-body">
-            <ul>
-              <li><a href="https://en.wikipedia.org/wiki/Nissan_Micra#K11" target="_blank">Nissan Micra K11</a></li>
-              <li><a href="https://en.wikipedia.org/wiki/Toyota_Previa" target="_blank">Toyota Estima 1990</a></li>
-              <li><a href="https://en.wikipedia.org/wiki/Toyota_MR2#W10" target="_blank">Toyota MR2 Supercharged</a></li>
-              <li><a href="https://en.wikipedia.org/wiki/Fiat_500_(2007)" target="_blank">Fiat 500 Suite</a></li>
-              <li><a href="https://en.wikipedia.org/wiki/Renault_Twingo#First_generation" target="_blank">Renault Twingo Prima Serie</a></li>
-              <li><a href="https://www.google.com/search?udm=2&q=ford+taurus+3" target="_blank">Ford Taurus III</a></li>
-              <li><a href="https://en.wikipedia.org/wiki/Toyota_MR2" target="_blank">Toyota MR2</a></li>
-              <li><a href="https://en.wikipedia.org/wiki/Citro%C3%ABn_XM" target="_blank">Citroën XM</a></li>
-              <li><a href="https://en.wikipedia.org/wiki/Alfa_Romeo_GTV_(916)" target="_blank">Alfa Romeo GTV</a></li>
-              <li><a href="https://en.wikipedia.org/wiki/Suzuki_Super_Carry" target="_blank">Suzuki Super Carry</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Sticky Note: Books -->
-        <div class="draggable sticky-note" style="top: 45%; left: 25%; --note-color: #FCE4EC;">
-          <div class="note-title"><pre style="font-family: monospace; font-size: 0.455em; line-height: 1.3; margin: 0 auto; display: inline-block; text-align: left;">    _______
-   /      /,
-  /      //
- /______//
-(______(/</pre></div>
-          <div class="note-body">
-            <ul>
-              <li><a href="https://archive.org/details/amiga-abasi-c-reference-manual" target="_blank">Amiga BASIC Reference Manual</a></li>
-              <li><a href="https://archive.org/details/citadel-miniatures-catalogue-1980-2015/1980%20-%20Citadel%20Miniatures%20Catalogue%20Red/" target="_blank">Citadel Miniatures Catalogue 1980</a></li>
-              <li><a href="https://archive.org/details/winampskin_Crazy_Town_CD_Cover" target="_blank">Winamp Skin — Crazy Town CD Cover</a></li>
-              <li><a href="https://archive.org/details/MacWorld_9810_October_1998" target="_blank">MacWorld October 1998</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Sticky Note: Are.na -->
-        <div class="draggable sticky-note sticky-arena" style="top: 35%; left: 45%; --note-color: #F3E5F5;">
-          <div class="note-header-row">
-            <button class="gallery-nav-btn arena-prev" aria-label="Previous">&larr;</button>
-            <div class="note-title">
-              <a href="https://www.are.na/francesco-bernini/two-zero-two-six-2m8-hk_mexy" target="_blank" class="arena-channel-link">Are.na / 2026</a>
-            </div>
-            <button class="gallery-nav-btn arena-next" aria-label="Next">&rarr;</button>
-          </div>
-          <div class="note-body">
-            <div class="arena-gallery">
-              <div class="arena-loading">loading...</div>
-            </div>
-            <div class="arena-counter"></div>
-          </div>
-        </div>
-
-        <!-- Sticky Note: Projects -->
-        <div class="draggable sticky-note sticky-projects" style="top: 30%; left: 72%; --note-color: #F5F5F5;">
-          <div class="note-title">Projects</div>
-          <div class="note-body">
-            <ul>
-              <li><a href="#project-1">One Stroke</a></li>
-              <li><a href="#project-2">DEP SĒ</a></li>
-              <li><a href="#project-3">Processed Shore</a></li>
-              <li><a href="#project-4">Un Giorno</a></li>
-              <li><a href="#project-5">Physical Words</a></li>
-              <li><a href="#project-6">Panel designs for BF Synths</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Sticky Note: Bandcamp Player -->
-        <div class="draggable sticky-note sticky-bandcamp" style="top: 68%; left: 8%;">
-          <div class="note-title">♪ Async Figure — Figure I</div>
-          <div class="note-body">
-            <iframe style="border: 0; width: 300px; height: 380px;" src="https://bandcamp.com/EmbeddedPlayer/album=4106300965/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/" seamless><a href="https://asyncfigure.bandcamp.com/album/figure-i-2">Figure I by Async Figure</a></iframe>
-          </div>
-        </div>
-
-      </div>
-        <!-- Sticky Note: Scatter/Organize -->
-        <div class="draggable sticky-note sticky-scatter">
-          <div class="note-body">
-            <button id="grid-btn" class="hero-action-btn">Organize</button>
-          </div>
-        </div>
-    </main>
-  </section>
-  <div id="projects-container">
-    <!-- Project 1 -->
-    <article id="project-1" class="project-section">
-      <div class="proj-row">
-        <div class="proj-col1">
-          <div>2025</div>
-          <div>One Stroke</div>
-        </div>
-        <div class="proj-col2">
-          ISIA Urbino<br>
-          Bachelor degree thesis project.<br>
-          Supervised by Lorenzo Bravi, Andreas Gysin.<br>
-          143 pages, 12×16 cm<br>
-          Typeset in: TWK Lausanne, Edition by Elias Hanzer
-        </div>
-        <div class="proj-desc">One Stroke explores the evolution of monolinear and vector fonts, tracing their transformation from industrial tools to objects of visual experimentation. While focusing on the design methodologies applied in modern typeface renditions, it also examines how these experiences converge in the creation of an online typography tool capable of extracting a single-line vector from any typeface. The publication is accompanied by a plexiglass piece milled with a composition generated using the web-tool, serving as a three-dimensional specimen produced with a technique akin to those analyzed in the essay.</div>
-      </div>
-      <div class="slideshow">
-        <img src="imgs/projects/01_one_stroke/1.jpeg" alt="One Stroke 1">
-        <img src="imgs/projects/01_one_stroke/2.jpeg" alt="One Stroke 2">
-        <img src="imgs/projects/01_one_stroke/3.jpeg" alt="One Stroke 3">
-        <img src="imgs/projects/01_one_stroke/4.jpeg" alt="One Stroke 4">
-        <img src="imgs/projects/01_one_stroke/5.jpeg" alt="One Stroke 5">
-        <img src="imgs/projects/01_one_stroke/6.jpeg" alt="One Stroke 6">
-        <img src="imgs/projects/01_one_stroke/7.jpeg" alt="One Stroke 7">
-        <img src="imgs/projects/01_one_stroke/8.jpeg" alt="One Stroke 8">
-      </div>
-    </article>
-
-    <!-- Project 2: Dep Se -->
-    <article id="project-2" class="project-section">
-      <div class="proj-row">
-        <div class="proj-col1">
-          <div>2024</div>
-          <div>DEP SĒ</div>
-        </div>
-        <div class="proj-col2">
-          ISIA Urbino<br>
-          Design Methodology Course<br>
-          Supervised by Beppe Chia.<br>
-          with Miriam Sannino, Giorgia Frigerio. Caterina Stellini<br>
-        </div>
-        <div class="proj-desc">Proposal for the first edition of <b>DĒP SĒ Festival</b>, a fictional project that envisions the creation of a multidisciplinary cultural event. The project includes the development of the festival’s concept, curatorial direction, visual identity, website, social media presence, and merchandise design. The conceptual foundation of the festival draws inspiration from Mediterranea’s ongoing efforts to shed light on the humanitarian tragedies taking place across the Mediterranean Sea. It focuses on raising awareness about the countless victims of migratory journeys—individuals forced to cross the sea in search of safety, fleeing from war, poverty, and environmental catastrophes.</div>
-      </div>
-      <div class="slideshow">
-        <img src="imgs/projects/02_dep_se/1.jpg" alt="Dep Se 1">
-        <img src="imgs/projects/02_dep_se/2.jpg" alt="Dep Se 2">
-        <img src="imgs/projects/02_dep_se/3.jpg" alt="Dep Se 3">
-        <img src="imgs/projects/02_dep_se/4.jpg" alt="Dep Se 4">
-        <img src="imgs/projects/02_dep_se/5.jpg" alt="Dep Se 5">
-      </div>
-    </article>
-
-    <!-- Project 3: Processed Shore -->
-    <article id="project-3" class="project-section">
-      <div class="proj-row">
-        <div class="proj-col1">
-          <div>2023</div>
-          <div>Processed Shore</div>
-        </div>
-        <div class="proj-col2">
-          ISIA Urbino<br>
-          Editorial Design Course<br>
-          Supervised by Valerio Di Lucente.<br>
-          148 pages, 21×15 cm<br>
-          Typeset in: TWK Lausanne, ABC Laica
-        </div>
-        <div class="proj-desc"><b>Processed Shore</b> is an editorial project that presents a playful and experimental fusion between Generative Design by Hartmut Bohnacker and Stephen Shore by Michael Fried. The publication explores the intersection between algorithmic creation and photographic theory, translating textual and visual material into a new hybrid form. The images featured in the book are generated through a custom Processing sketch, which draws inspiration from the visual structures found in Bohnacker’s work while integrating descriptive phrases extracted from Fried’s critical text. This dialogue between code and language creates a continuous exchange between analytical and perceptual modes of reading. Across its pages, the complete essay unfolds in a linear sequence, interwoven with the generative imagery, producing a rhythm that blurs the boundary between image and text.</div>
-      </div>
-      <div class="slideshow">
-        <img src="imgs/projects/03_processed_shore/1.jpg" alt="Processed Shore 1">
-        <img src="imgs/projects/03_processed_shore/2.jpg" alt="Processed Shore 2">
-        <img src="imgs/projects/03_processed_shore/3.jpg" alt="Processed Shore 3">
-        <img src="imgs/projects/03_processed_shore/4.jpg" alt="Processed Shore 4">
-        <img src="imgs/projects/03_processed_shore/5.jpg" alt="Processed Shore 5">
-        <img src="imgs/projects/03_processed_shore/6.jpg" alt="Processed Shore 6">
-        <img src="imgs/projects/03_processed_shore/7.jpg" alt="Processed Shore 7">
-        <img src="imgs/projects/03_processed_shore/8.jpg" alt="Processed Shore 8">
-      </div>
-    </article>
-
-    <!-- Project 4: Un Giorno -->
-    <article id="project-4" class="project-section">
-      <div class="proj-row">
-        <div class="proj-col1">
-          <div>2024</div>
-          <div>Un Giorno</div>
-        </div>
-        <div class="proj-col2">
-          ISIA Urbino<br>
-          Editorial Design Course<br>
-          Supervised by Valerio Di Lucente<br>
-          100 pages, 28×40 cm<br>
-          Typeset in: Times New Roman, Arial
-        </div>
-        <div class="proj-desc"><b>UN GIORNO</b> is a newspaper that narrates the same date over the span of thirty years, tracing its repetition through time and observing how history, politics, and global attention evolve across decades. The project focuses on the front covers of the Italian newspaper La Repubblica, selecting and highlighting the nations that are mentioned in the main headlines of each edition. By isolating and emphasizing these geographical references, UN GIORNO visually reconstructs the shifting map of international interest as reflected in Italian media.</div>
-      </div>
-      <div class="slideshow">
-        <img src="imgs/projects/04_un_giorno/1.jpg" alt="Un Giorno 1">
-        <img src="imgs/projects/04_un_giorno/2.jpg" alt="Un Giorno 2">
-        <img src="imgs/projects/04_un_giorno/3.jpg" alt="Un Giorno 3">
-        <img src="imgs/projects/04_un_giorno/4.jpg" alt="Un Giorno 4">
-      </div>
-    </article>
-
-    <!-- Project 5: Physical Words -->
-    <article id="project-5" class="project-section">
-      <div class="proj-row">
-        <div class="proj-col1">
-          <div>2024</div>
-          <div>Physical Words</div>
-        </div>
-        <div class="proj-col2">
-          ISIA Urbino<br>
-          Orto Botanico dell’Università di Urbino Carlo Bo<br>
-          Supervised by ParasiteParasite.
-        </div>
-        <div class="proj-desc">Visual identity and space sonorization designed for <b>Physical Words</b>, final exhibition of the course held by ParasiteParasite at ISIA Urbino. The exhibition consisted of five performances presenting hypothetical curatorial projects conceived for five different hostile environments. Each solid represents the structure designed for one of the projects. The performances, hosted in Urbino’s botanic garden, were accompanied by a site-specific soundscape composition diffused through a hidden speaker system placed in selected points across the garden. The sonic layer was designed to subtly guide visitors toward each performance location.</div>
-      </div>
-      <div class="slideshow">
-        <video src="imgs/projects/05_physical_words/1.mp4" autoplay muted loop playsinline></video>
-        <img src="imgs/projects/05_physical_words/2.jpg" alt="Physical Words 2">
-        <img src="imgs/projects/05_physical_words/3.jpg" alt="Physical Words 3">
-        <img src="imgs/projects/05_physical_words/4.jpg" alt="Physical Words 4">
-        <img src="imgs/projects/05_physical_words/1.jpg" alt="Physical Words 5">
-      </div>
-    </article>
-
-    <!-- Project 6: BF Synths -->
-    <article id="project-6" class="project-section">
-      <div class="proj-row">
-        <div class="proj-col1">
-          <div>2024</div>
-          <div>Panel designs for BF Synths</div>
-        </div>
-        <div class="proj-desc">The 555 Oscillator marked the beginning of BF Synth (<a href="https://instagram.com/bfsynth" target="_blank">@bfsynth</a>), debuting as the cornerstone of the initial four-module launch at Superbooth 2024. Since then, I have served as the lead designer, scaling the brand’s visual language from a single concept into a comprehensive ecosystem of 6 modules as of 2026.</div>
-      </div>
-      <div class="slideshow">
-        <img src="imgs/projects/06_bfsynths/EDIT-135.jpg" alt="BF Synths 1">
-        <img src="imgs/projects/06_bfsynths/EDIT-143.png" alt="BF Synths 2">
-        <img src="imgs/projects/06_bfsynths/IMG_0614.png" alt="BF Synths 3">
-        <img src="imgs/projects/06_bfsynths/Gemini_Generated_Image_g2thscg2thscg2th.png" alt="BF Synths 4">
-        <img src="imgs/projects/06_bfsynths/Gemini_Generated_Image_ffmgrkffmgrkffmg.png" alt="BF Synths 5">
-      </div>
-    </article>
-  </div>
-
-  <footer id="main-footer">
-    <span>&copy; 2026 Francesco Bernini</span>
-  </footer>
-
-  <button id="top-btn" aria-label="Home">Home</button>
-  <script src="script.js"></script>
-</body>
-
-</html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#303030">
+<meta name="description" content="Francesco Bernini is a designer based in Italy. Typography, editorial design and visual identity across print and digital media.">
+<title>Francesco Bernini — Designer</title>
+<link rel="icon" type="image/svg+xml" href="assets/figure.svg">
+<link rel="preload" href="assets/abc-areal-bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261205-clean-gallery">
+<script defer src="scroll.js?v=20261205-snap-difference"></script>
+</head><body>
+<div class="scroll-start" aria-hidden="true"></div>
+<a class="skip-link" href="#one-stroke">Skip to projects</a>
+<header class="information">
+<div class="introduction"><h1 class="name">Francesco Bernini</h1>
+<div class="bio"><p>is a designer based in Italy, with a degree in Graphic Design and Visual Communication from ISIA Urbino. His practice centres on typography, editorial design and visual identity, across print and digital media. A lifelong interest in music informs his exploration of contemporary sound and visual culture, bringing the two into dialogue through design.</p><p>He&#x27;s also rarely seen without a hat, for some reason.</p></div></div>
+</header>
+<div class="navigation-layer"><nav class="project-index" aria-label="Projects"><h2>Projects</h2><ul><li><a href="#one-stroke">One Stroke</a></li><li><a href="#countersubject">Window decals for Countersubject</a></li><li><a href="#processed-shore">Processed Shore</a></li><li><a href="#bf-synth">BF Synth</a></li><li><a href="#dep-se">DĒP SĒ</a></li><li><a href="#physical-words">Physical Words exhibition</a></li></ul></nav>
+<nav class="contacts" aria-label="Contact and social profiles"><a class="email" href="mailto:fra00016@gmail.com">fra00016@gmail.com</a><div class="socials"><a href="https://www.instagram.com/the.salmone/" rel="me noopener noreferrer" target="_blank">Instagram</a><a href="https://typo.social/@the_salmone" rel="me noopener noreferrer" target="_blank">Mastodon</a></div><a class="telephone" href="tel:+393774543562">+39 3774543562</a></nav>
+</div>
+<div class="project-mask" aria-hidden="true"></div>
+<div class="figure" aria-hidden="true"><img src="assets/figure-desktop.svg?v=20261205-light" alt="" width="1636" height="920" fetchpriority="high"></div>
+<main class="projects" aria-label="Selected projects">
+<section id="one-stroke" class="project" tabindex="-1" aria-labelledby="one-stroke-title">
+<div class="project-details"><hr class="project-divider"><div class="project-heading"><h2 class="project-title" id="one-stroke-title">One Stroke</h2><button class="caption-toggle" type="button" aria-expanded="false" aria-controls="one-stroke-caption" aria-label="Read about One Stroke">[...]</button></div><div class="project-caption" id="one-stroke-caption" hidden><p>One Stroke explores the evolution of monolinear and vector fonts, tracing their transformation from industrial tools to objects of visual experimentation. It examines the transition from technical instrument to expressive resource, focusing on the design methods used in contemporary type design and how this research led to the development of an online type tool capable of extracting a single-line vector from any typeface. The book is accompanied by a plexiglass piece milled with a composition generated through the tool, serving as a three-dimensional specimen produced with a technique akin to those analysed in the book.</p><dl class="project-credits"><div><dt>Year</dt><dd>2025</dd></div><div><dt>ISIA Urbino</dt><dd>Bachelor’s thesis project</dd></div><div><dt>Supervised by</dt><dd>Lorenzo Bravi, Andreas Gysin</dd></div><div><dt>Publication</dt><dd>143 pages, 12 × 16 cm</dd></div><div><dt>Typeset in</dt><dd>Lausanne by Type Weltkern; Edition by Elias Hanzer</dd></div></dl></div></div>
+<div class="project-gallery" tabindex="0" role="region" aria-label="One Stroke — image gallery"><figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/one-stroke-01-cutout-640.webp 640w, assets/projects/one-stroke-01-cutout-1280.webp 1280w, assets/projects/one-stroke-01-cutout-1387.webp 1387w" sizes="(max-width: 700px) clamp(71.084vw, 47.678svh, 86.688vw), clamp(242.725px, 32.941vw, 47.678vh)"><img src="assets/projects/one-stroke-01-cutout.png" alt="Cover and spine of One Stroke" width="1387" height="1600" loading="eager" decoding="async" fetchpriority="high"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/one-stroke-02-640.webp 640w, assets/projects/one-stroke-02-1280.webp 1280w, assets/projects/one-stroke-02-2169.webp 2169w" sizes="(max-width: 700px) clamp(120.745vw, 80.988svh, 147.251vw), clamp(412.301px, 55.955vw, 80.988vh)"><img src="assets/projects/one-stroke-02.jpg" alt="One Stroke — spread on typographic origins and letterforms" width="2169" height="1473" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/one-stroke-03-640.webp 640w, assets/projects/one-stroke-03-1280.webp 1280w, assets/projects/one-stroke-03-2169.webp 2169w" sizes="(max-width: 700px) clamp(120.745vw, 80.988svh, 147.251vw), clamp(412.301px, 55.955vw, 80.988vh)"><img src="assets/projects/one-stroke-03.jpg" alt="One Stroke — definition and history of type" width="2169" height="1473" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/one-stroke-04-640.webp 640w, assets/projects/one-stroke-04-1280.webp 1280w, assets/projects/one-stroke-04-2169.webp 2169w" sizes="(max-width: 700px) clamp(122.239vw, 81.990svh, 149.072vw), clamp(417.402px, 56.647vw, 81.990vh)"><img src="assets/projects/one-stroke-04.jpg" alt="One Stroke — type design and visual research" width="2169" height="1455" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/one-stroke-05-640.webp 640w, assets/projects/one-stroke-05-1280.webp 1280w, assets/projects/one-stroke-05-2169.webp 2169w" sizes="(max-width: 700px) clamp(120.745vw, 80.988svh, 147.251vw), clamp(412.301px, 55.955vw, 80.988vh)"><img src="assets/projects/one-stroke-05.jpg" alt="One Stroke — historical printing machinery" width="2169" height="1473" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/one-stroke-06-640.webp 640w, assets/projects/one-stroke-06-1280.webp 1280w, assets/projects/one-stroke-06-2169.webp 2169w" sizes="(max-width: 700px) clamp(122.323vw, 82.046svh, 149.175vw), clamp(417.689px, 56.686vw, 82.046vh)"><img src="assets/projects/one-stroke-06.jpg" alt="One Stroke — full spread documenting technical instruments" width="2169" height="1454" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/one-stroke-07-640.webp 640w, assets/projects/one-stroke-07-1280.webp 1280w, assets/projects/one-stroke-07-1422.webp 1422w" sizes="(max-width: 700px) clamp(80.251vw, 53.827svh, 97.866vw), clamp(274.026px, 37.189vw, 53.827vh)"><img src="assets/projects/one-stroke-07.jpg" alt="One Stroke — contents and structure of the publication" width="1422" height="1453" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/one-stroke-08-640.webp 640w, assets/projects/one-stroke-08-1280.webp 1280w, assets/projects/one-stroke-08-2169.webp 2169w" sizes="(max-width: 700px) clamp(122.323vw, 82.046svh, 149.175vw), clamp(417.689px, 56.686vw, 82.046vh)"><img src="assets/projects/one-stroke-08.jpg" alt="One Stroke — experimental contemporary letterforms" width="2169" height="1454" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/one-stroke-09-640.webp 640w, assets/projects/one-stroke-09-1280.webp 1280w, assets/projects/one-stroke-09-2169.webp 2169w" sizes="(max-width: 700px) clamp(122.323vw, 82.046svh, 149.175vw), clamp(417.689px, 56.686vw, 82.046vh)"><img src="assets/projects/one-stroke-09.jpg" alt="One Stroke — typographic specimens and three-dimensional forms" width="2169" height="1454" loading="lazy" decoding="async"></picture></figure></div>
+</section>
+<section id="countersubject" class="project" tabindex="-1" aria-labelledby="countersubject-title">
+<div class="project-details"><hr class="project-divider"><div class="project-heading"><h2 class="project-title" id="countersubject-title">Countersubject</h2><button class="caption-toggle" type="button" aria-expanded="false" aria-controls="countersubject-caption" aria-label="Read about Countersubject">[...]</button></div><div class="project-caption" id="countersubject-caption" hidden><p>Window graphics designed for Countersubject, a media agency in Milan, as part of the fit-out of their new headquarters on Corso di Porta Vittoria. The office is located in a historic building traditionally home to law firms, and the design draws directly from this context. The visual system reinterprets the law firms’ brass nameplates that line the building&#x27;s entrances, with their restrained typography, formal hierarchy, and institutional authority. Borrowing the codified, slightly austere language of the legal profession and recasting it for a media agency is a knowingly playful gesture—dressing the studio in the gravitas of its neighbours while winking at it.</p><dl class="project-credits"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Client</dt><dd>Countersubject</dd></div></dl></div></div>
+<div class="project-gallery" tabindex="0" role="region" aria-label="Countersubject — image gallery"><figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/countersubject-01-640.webp 640w, assets/projects/countersubject-01-1280.webp 1280w, assets/projects/countersubject-01-1698.webp 1698w" sizes="(max-width: 700px) clamp(145.492vw, 97.586svh, 177.429vw), clamp(496.803px, 67.423vw, 97.586vh)"><img src="assets/projects/countersubject-01.jpg" alt="Countersubject — window graphics at the Milan headquarters" width="1698" height="957" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/countersubject-02-640.webp 640w, assets/projects/countersubject-02-1280.webp 1280w, assets/projects/countersubject-02-1514.webp 1514w" sizes="(max-width: 700px) clamp(128.651vw, 86.290svh, 156.891vw), clamp(439.295px, 59.619vw, 86.290vh)"><img src="assets/projects/countersubject-02.jpg" alt="Countersubject — detail of the window lettering" width="1514" height="965" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/countersubject-03-640.webp 640w, assets/projects/countersubject-03-1280.webp 1280w, assets/projects/countersubject-03-2200.webp 2200w" sizes="(max-width: 700px) clamp(128.490vw, 86.182svh, 156.695vw), clamp(438.746px, 59.544vw, 86.182vh)"><img src="assets/projects/countersubject-03.jpg" alt="Countersubject — two identity proposals inspired by legal nameplates" width="2200" height="1404" loading="lazy" decoding="async"></picture></figure></div>
+</section>
+<section id="processed-shore" class="project" tabindex="-1" aria-labelledby="processed-shore-title">
+<div class="project-details"><hr class="project-divider"><div class="project-heading"><h2 class="project-title" id="processed-shore-title">Processed Shore</h2><button class="caption-toggle" type="button" aria-expanded="false" aria-controls="processed-shore-caption" aria-label="Read about Processed Shore">[...]</button></div><div class="project-caption" id="processed-shore-caption" hidden><p>Processed Shore is an experimental editorial project that presents a playful and experimental fusion between Generative Design by Hartmut Bohnacker and Stephen Shore by Michael Fried. The publication explores the intersection between algorithmic creation and photographic theory, translating textual and visual material into a new hybrid form. The images featured in the book are generated through a custom Processing sketch, which draws inspiration from the visual structures found in Bohnacker’s work while integrating descriptive phrases extracted from Fried’s critical text. This dialogue between code and language creates a continuous exchange between analytical and perceptual modes of reading. Across its pages, the complete essay unfolds in a linear sequence, interwoven with the generative imagery, producing a rhythm that blurs the boundary between image and text.</p><dl class="project-credits"><div><dt>Year</dt><dd>2023</dd></div><div><dt>ISIA Urbino</dt><dd>Editorial Design Course</dd></div><div><dt>Supervised by</dt><dd>Valerio Di Lucente</dd></div><div><dt>Publication</dt><dd>148 pages, 21 × 15 cm</dd></div><div><dt>Typeset in</dt><dd>Lausanne by Type Weltkern; Laica by ABCDinamo</dd></div></dl></div></div>
+<div class="project-gallery" tabindex="0" role="region" aria-label="Processed Shore — image gallery"><figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/processed-shore-01-640.webp 640w, assets/projects/processed-shore-01-1012.webp 1012w" sizes="(max-width: 700px) clamp(76.837vw, 51.537svh, 93.704vw), clamp(262.370px, 35.607vw, 51.537vh)"><img src="assets/projects/processed-shore-01.jpg" alt="Processed Shore — publication held in one hand" width="1012" height="1080" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/processed-shore-03-clean-640.webp 640w, assets/projects/processed-shore-03-clean-1280.webp 1280w, assets/projects/processed-shore-03-clean-1901.webp 1901w" sizes="(max-width: 700px) clamp(98.101vw, 65.799svh, 119.635vw), clamp(334.978px, 45.461vw, 65.799vh)"><img src="assets/projects/processed-shore-03-clean.png" alt="Processed Shore — photographs in dialogue with the essay" width="1901" height="1589" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/processed-shore-04-clean-640.webp 640w, assets/projects/processed-shore-04-clean-1280.webp 1280w, assets/projects/processed-shore-04-clean-1915.webp 1915w" sizes="(max-width: 700px) clamp(99.828vw, 66.958svh, 121.742vw), clamp(340.877px, 46.262vw, 66.958vh)"><img src="assets/projects/processed-shore-04-clean.png" alt="Processed Shore — text visible through translucent pages" width="1915" height="1573" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/processed-shore-02-640.webp 640w, assets/projects/processed-shore-02-1012.webp 1012w" sizes="(max-width: 700px) clamp(74.027vw, 49.652svh, 90.277vw), clamp(252.774px, 34.305vw, 49.652vh)"><img src="assets/projects/processed-shore-02.jpg" alt="Processed Shore — open publication and translucent layers" width="1012" height="1121" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/processed-shore-05-clean-640.webp 640w, assets/projects/processed-shore-05-clean-1280.webp 1280w, assets/projects/processed-shore-05-clean-1814.webp 1814w" sizes="(max-width: 700px) clamp(101.882vw, 68.336svh, 124.247vw), clamp(347.890px, 47.214vw, 68.336vh)"><img src="assets/projects/processed-shore-05-clean.png" alt="Processed Shore — reading across text, image and translucent paper" width="1814" height="1460" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/processed-shore-07-clean-640.webp 640w, assets/projects/processed-shore-07-clean-1280.webp 1280w, assets/projects/processed-shore-07-clean-1952.webp 1952w" sizes="(max-width: 700px) clamp(100.165vw, 67.184svh, 122.153vw), clamp(342.028px, 46.418vw, 67.184vh)"><img src="assets/projects/processed-shore-07-clean.png" alt="Processed Shore — overlapping landscapes and typography" width="1952" height="1598" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/processed-shore-06-640.webp 640w, assets/projects/processed-shore-06-1080.webp 1080w" sizes="(max-width: 700px) clamp(79.001vw, 52.988svh, 96.343vw), clamp(269.759px, 36.610vw, 52.988vh)"><img src="assets/projects/processed-shore-06.jpg" alt="Processed Shore — turning the pages" width="1080" height="1121" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/processed-shore-08-clean-640.webp 640w, assets/projects/processed-shore-08-clean-1280.webp 1280w, assets/projects/processed-shore-08-clean-1974.webp 1974w" sizes="(max-width: 700px) clamp(101.167vw, 67.856svh, 123.375vw), clamp(345.450px, 46.882vw, 67.856vh)"><img src="assets/projects/processed-shore-08-clean.png" alt="Processed Shore — editorial sequence with images and text" width="1974" height="1600" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/processed-shore-09-clean-640.webp 640w, assets/projects/processed-shore-09-clean-1280.webp 1280w, assets/projects/processed-shore-09-clean-1919.webp 1919w" sizes="(max-width: 700px) clamp(98.534vw, 66.090svh, 120.163vw), clamp(336.456px, 45.662vw, 66.090vh)"><img src="assets/projects/processed-shore-09-clean.png" alt="Processed Shore — detail of a generative image" width="1919" height="1597" loading="lazy" decoding="async"></picture></figure></div>
+</section>
+<section id="bf-synth" class="project" tabindex="-1" aria-labelledby="bf-synth-title">
+<div class="project-details"><hr class="project-divider"><div class="project-heading"><h2 class="project-title" id="bf-synth-title">BF Synth</h2><button class="caption-toggle" type="button" aria-expanded="false" aria-controls="bf-synth-caption" aria-label="Read about BF Synth">[...]</button></div><div class="project-caption" id="bf-synth-caption" hidden><p>The 555 Oscillator marked the beginning of BF Synth, debuting as the cornerstone of the initial four-module launch at Superbooth 2024. Since then, I have served as the lead designer, developing a coherent visual language across eight modules as of 2026.</p><dl class="project-credits"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Client</dt><dd>BF Synth</dd></div></dl></div></div>
+<div class="project-gallery" tabindex="0" role="region" aria-label="BF Synth — image gallery"><figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/bf-synth-01-640.webp 640w, assets/projects/bf-synth-01-1280.webp 1280w, assets/projects/bf-synth-01-2200.webp 2200w" sizes="(max-width: 700px) clamp(123.056vw, 82.538svh, 150.068vw), clamp(420.191px, 57.026vw, 82.538vh)"><img src="assets/projects/bf-synth-01.jpg" alt="BF Synth — synthesizer modules assembled in a wooden case" width="2200" height="1466" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/bf-synth-02-640.webp 640w, assets/projects/bf-synth-02-1137.webp 1137w" sizes="(max-width: 700px) clamp(63.209vw, 42.397svh, 77.085vw), clamp(215.837px, 29.292vw, 42.397vh)"><img src="assets/projects/bf-synth-02.jpg" alt="BF Synth — 555 Oscillator panel design" width="1137" height="1475" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/bf-synth-03-clean-640.webp 640w, assets/projects/bf-synth-03-clean-1157.webp 1157w" sizes="(max-width: 700px) clamp(59.296vw, 39.772svh, 72.312vw), clamp(202.475px, 27.479vw, 39.772vh)"><img src="assets/projects/bf-synth-03-clean.png" alt="BF Synth — 2 LFO module panel design" width="1157" height="1600" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/bf-synth-04-224.webp 224w" sizes="(max-width: 700px) clamp(63.557vw, 42.630svh, 77.509vw), clamp(217.024px, 29.453vw, 42.630vh)"><img src="assets/projects/bf-synth-04.jpg" alt="BF Synth — Steps module" width="224" height="289" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/bf-synth-05-640.webp 640w, assets/projects/bf-synth-05-1234.webp 1234w" sizes="(max-width: 700px) clamp(63.242vw, 42.419svh, 77.125vw), clamp(215.950px, 29.308vw, 42.419vh)"><img src="assets/projects/bf-synth-05.jpg" alt="BF Synth — module with illustrated control panel" width="1234" height="1600" loading="lazy" decoding="async"></picture></figure></div>
+</section>
+<section id="dep-se" class="project" tabindex="-1" aria-labelledby="dep-se-title">
+<div class="project-details"><hr class="project-divider"><div class="project-heading"><h2 class="project-title" id="dep-se-title">DĒP SĒ</h2><button class="caption-toggle" type="button" aria-expanded="false" aria-controls="dep-se-caption" aria-label="Read about DĒP SĒ">[...]</button></div><div class="project-caption" id="dep-se-caption" hidden><p>Proposal for the first edition of DĒP SĒ Festival, a fictional project that envisions the creation of a multidisciplinary cultural event. The project includes the development of the festival’s concept, curatorial direction, visual identity, website, social media presence, and merchandise design. The festival draws inspiration from Mediterranea’s ongoing efforts to shed light on the humanitarian tragedies taking place across the Mediterranean Sea. It focuses on raising awareness about the countless victims of migratory journeys—individuals forced to cross the sea in search of safety, fleeing from war, poverty, and environmental catastrophes.</p><dl class="project-credits"><div><dt>Year</dt><dd>2024</dd></div><div><dt>ISIA Urbino</dt><dd>Design Methodology Course</dd></div><div><dt>Supervised by</dt><dd>Beppe Chia</dd></div><div><dt>Project developed with</dt><dd>Miriam Sannino, Giorgia Frigerio, Caterina Stellini</dd></div></dl></div></div>
+<div class="project-gallery" tabindex="0" role="region" aria-label="DĒP SĒ — image gallery"><figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/dep-se-01-640.webp 640w, assets/projects/dep-se-01-1280.webp 1280w, assets/projects/dep-se-01-2133.webp 2133w" sizes="(max-width: 700px) clamp(109.316vw, 73.322svh, 133.312vw), clamp(373.275px, 50.659vw, 73.322vh)"><img src="assets/projects/dep-se-01.jpg" alt="DĒP SĒ — festival posters on an outdoor wall" width="2133" height="1600" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/dep-se-02-clean-640.webp 640w, assets/projects/dep-se-02-clean-1022.webp 1022w" sizes="(max-width: 700px) clamp(52.378vw, 35.131svh, 63.875vw), clamp(178.850px, 24.273vw, 35.131vh)"><img src="assets/projects/dep-se-02-clean.png" alt="DĒP SĒ — festival website on a laptop" width="1022" height="1600" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/dep-se-03-640.webp 640w, assets/projects/dep-se-03-1280.webp 1280w, assets/projects/dep-se-03-1877.webp 1877w" sizes="(max-width: 700px) clamp(122.738vw, 82.325svh, 149.681vw), clamp(419.107px, 56.879vw, 82.325vh)"><img src="assets/projects/dep-se-03.jpg" alt="DĒP SĒ — T-shirt with the festival line-up" width="1877" height="1254" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/dep-se-04-clean-640.webp 640w, assets/projects/dep-se-04-clean-1280.webp 1280w, assets/projects/dep-se-04-clean-1877.webp 1877w" sizes="(max-width: 700px) clamp(167.480vw, 112.334svh, 204.244vw), clamp(571.882px, 77.613vw, 112.334vh)"><img src="assets/projects/dep-se-04-clean.png" alt="DĒP SĒ — printed festival materials" width="1877" height="919" loading="lazy" decoding="async"></picture></figure></div>
+</section>
+<section id="physical-words" class="project" tabindex="-1" aria-labelledby="physical-words-title">
+<div class="project-details"><hr class="project-divider"><div class="project-heading"><h2 class="project-title" id="physical-words-title">Physical Words</h2><button class="caption-toggle" type="button" aria-expanded="false" aria-controls="physical-words-caption" aria-label="Read about Physical Words">[...]</button></div><div class="project-caption" id="physical-words-caption" hidden><p>Visual identity and spatial sound design for Physical Words, the final exhibition of the course held by ParasiteParasite at ISIA Urbino. The exhibition consisted of five performances presenting hypothetical curatorial projects conceived for five different hostile environments. Each solid represents the structure designed for one of the projects. The performances, hosted in Urbino’s botanic garden, were accompanied by a site-specific soundscape composition played through a hidden speaker system placed at selected points across the garden. The sonic layer was designed to subtly guide visitors toward each performance location.</p><dl class="project-credits"><div><dt>Year</dt><dd>2024</dd></div><div><dt>Venue</dt><dd>Orto Botanico dell’Università di Urbino Carlo Bo</dd></div><div><dt>Supervised by</dt><dd>ParasiteParasite</dd></div></dl></div></div>
+<div class="project-gallery" tabindex="0" role="region" aria-label="Physical Words — image gallery"><figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/physical-words-01-640.webp 640w, assets/projects/physical-words-01-1280.webp 1280w, assets/projects/physical-words-01-1601.webp 1601w" sizes="(max-width: 700px) clamp(82.051vw, 55.034svh, 100.063vw), clamp(280.175px, 38.024vw, 55.034vh)"><img src="assets/projects/physical-words-01.jpg" alt="Physical Words — yellow exhibition posters" width="1601" height="1600" loading="lazy" decoding="async"></picture></figure>
+<figure class="project-photo"><picture><source type="image/webp" srcset="assets/projects/physical-words-02-640.webp 640w, assets/projects/physical-words-02-1280.webp 1280w, assets/projects/physical-words-02-2200.webp 2200w" sizes="(max-width: 700px) clamp(128.490vw, 86.182svh, 156.695vw), clamp(438.746px, 59.544vw, 86.182vh)"><img src="assets/projects/physical-words-02.jpg" alt="Physical Words — exhibition identity displayed on a phone" width="2200" height="1404" loading="lazy" decoding="async"></picture></figure></div>
+</section>
+</main><footer class="footer">Francesco Bernini — ©2026</footer>
+</body></html>

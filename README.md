@@ -1,40 +1,26 @@
 # Francesco Bernini — Portfolio
 
-Personal portfolio website for Francesco Bernini, a designer based in Italy specializing in experimental typography, editorial production, and web design.
+Personal portfolio with six selected projects, responsive horizontal galleries and expandable captions.
 
-## Features
+## Live site
 
-- **Interactive sticky notes** — Draggable notes with recipes, favorite cars, books, a photo gallery, an Are.na feed, and a Pong minigame
-- **Double-click to expand** — Any note can be highlighted full-screen; click outside to dismiss
-- **Drag from header** — Notes are dragged by their title bar with physics-based movement and rotation
-- **Grid organize** — Button to snap notes into a tight masonry layout
-- **Are.na integration** — Live feed from an Are.na channel, auto-refreshing every 60 seconds
-- **Pong minigame** — Canvas-based Pong with AI opponent, start/stop/restart controls
-- **Responsive** — Three breakpoints for mobile, tablet, and desktop with horizontal scroll galleries on smaller screens
+https://francescobernini0016.github.io/Website/
 
-## Stack
+## Current site
 
-Plain HTML, CSS, and JavaScript — no frameworks or build tools.
+- `index.html`: biography, project index, captions and contact links.
+- `styles.css`: desktop/mobile layouts, gray theme and scroll snapping.
+- `scroll.js`: caption toggles and desktop figure positioning.
+- `assets/`: fonts, illustration and optimized project images with responsive WebP sources.
 
-## Structure
+Static HTML, CSS and JavaScript; no build step. GitHub Pages serves the repository root. `.nojekyll` keeps the site as plain static files.
 
-```
-index.html      — Page markup
-styles.css      — All styles and responsive breakpoints
-script.js       — Drag system, expand/collapse, Are.na fetch, Pong, gallery nav
-imgs/           — Project images and photo gallery
-```
-
-## Run locally
-
-Open `index.html` in a browser, or serve with any static server:
+## Local preview
 
 ```sh
-npx serve .
+python3 -m http.server 8000
 ```
 
-## Contact
+Open http://localhost:8000/.
 
-- [fra00016@gmail.com](mailto:fra00016@gmail.com)
-- [Instagram](https://instagram.com/the.salmone)
-- [Mastodon](https://typo.social/@the_salmone)
+Legacy files from the previous site are retained in the repository but are not loaded by the current page.
