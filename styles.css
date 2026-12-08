@@ -37,3 +37,9 @@ html{scroll-snap-type:y mandatory;scroll-padding-top:var(--caption-top)}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:y proximity}}
+
+/* Trim the white export border from the page-turning photo (1080 × 1121).
+   The photographic content occupies x=3…1052; keep its original scale. */
+#processed-shore .project-photo--trim-export-edge{aspect-ratio:1049/1121;min-width:0;overflow:hidden}
+.project-photo--trim-export-edge picture{width:100%}
+.project-photo--trim-export-edge img{transform:translateX(-0.277778%)}
