@@ -1,146 +1,103 @@
 (() => {
   const root = document.documentElement;
+  const figure = document.querySelector('.figure');
+  const start = document.querySelector('.scroll-start');
+  const fixed = matchMedia('(min-width:1001px) and (min-height:630px)');
   const sections = [...document.querySelectorAll('.project')];
-  const projectLinks = [...document.querySelectorAll('.project-index a[href^="#"]')];
-  const mobileQuery = matchMedia('(max-width: 700px)');
-  const captionStates = new WeakMap();
-  sections.forEach(section => {
-    captionStates.set(section, { mobile: false, desktop: false });
-    section.querySelector('.caption-toggle').addEventListener('click', () => {
-      const mode = mobileQuery.matches ? 'mobile' : 'desktop';
-      const state = captionStates.get(section);
-      state[mode] = !state[mode];
-      syncCaptions();
-      requestMeasure();
-    });
-  });
-  function syncCaptions() {
-    const mode = mobileQuery.matches ? 'mobile' : 'desktop';
-    sections.forEach(section => {
-      const open = captionStates.get(section)[mode];
-      section.dataset.captionOpen = String(open);
-      section.querySelector('.caption-toggle').setAttribute('aria-expanded', String(open));
-      section.querySelector('.project-caption').hidden = !open;
-    });
+  const links = [...document.querySelectorAll('.project-index a')];
+  let foot = 0, travel = 0, pending = false, current = null;
+  let lastY = scrollY, settleTimer;
+  function showDividers() {
+    clearTimeout(settleTimer);
+    if (root.dataset.dividers === 'hidden') root.dataset.dividers = 'restore';
   }
-  syncCaptions();
-  let geometry = { foot: 0, stop: 0, travel: 0 };
-  let sectionBounds = [];
-  let lastShift = -1;
-  let activeId;
-  let frame = 0;
-  let needsMeasure = true;
-  let measuredWidth = 0;
-  let measuredHeight = 0;
-
-  function render() {
-    if (mobileQuery.matches) return;
-    const y = Math.max(0, window.scrollY);
-    const shift = Math.min(y, geometry.travel);
-    // Only the figure and its background cover move. Once stopped, neither is repainted
-    // by this script; the captions use the browser's native sticky positioning.
-    if (shift !== lastShift) {
-      root.style.setProperty('--figure-shift', `${shift}px`);
-      lastShift = shift;
+  function onScroll() {
+    requestPaint();
+    if (!fixed.matches) return;
+    const y = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight));
+    if (y === lastY) return;
+    // Fade back in over the last few pixels of a snap, in either direction.
+    // Skip intermediate projects during fast jumps through the index.
+    const delta = y - lastY;
+    const remaining = current ? current.getBoundingClientRect().top - (foot - travel) : Infinity;
+    const settling = Math.abs(delta) <= 9 && Math.abs(remaining) <= 9 &&
+      (Math.abs(remaining) <= 1 || delta * remaining > 0);
+    if (y <= travel + 1 || settling) {
+      showDividers();
+    } else {
+      if (root.dataset.dividers !== 'hidden') root.dataset.dividers = 'hidden';
+      // Some trackpads delay scrollend after the page stops moving.
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(showDividers, 55);
     }
-    const cutoff = geometry.foot - shift + geometry.gap;
-    // Keep outgoing labels below the bio mask while blending above the figure.
-    sectionBounds.forEach(section => {
-      const top = Math.min(Math.max(section.top - y, geometry.stop + geometry.gap),
-        section.bottom - y - section.detailsHeight);
-      const clip = Math.min(section.detailsHeight, Math.max(0, cutoff - top));
-      if (clip !== section.clip) {
-        section.details.style.clipPath = `inset(${clip}px 0 0)`;
-        section.clip = clip;
-      }
-    });
-    const active = sectionBounds.find(section =>
-      section.top <= y + cutoff + 12 && section.bottom > y + cutoff);
-    const nextId = active?.id;
-    if (nextId !== activeId) {
-      activeId = nextId;
-      projectLinks.forEach(link => {
-        if (link.hash === `#${activeId}`) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
-    }
+    lastY = y;
   }
-
-  function measure() {
-    if (mobileQuery.matches) return;
-    const mobile = mobileQuery.matches;
-    measuredWidth = root.clientWidth;
-    measuredHeight = window.innerHeight;
-    const scale = measuredWidth / (mobile ? 393 : 1635.56);
-    const foot = (mobile ? 580.1 : 730.1) * scale;
-    const gap = mobile ? parseFloat(getComputedStyle(sections[0]).rowGap) || 0 : parseFloat(getComputedStyle(root).getPropertyValue('--mask-gap')) || 0;
-    const start = foot + gap;
-    const selectors = mobile
-      ? ['.introduction']
-      : ['.name', '.bio', '.project-index', '.contacts'];
-    const informationBottom = Math.max(...selectors.map(selector =>
-      document.querySelector(selector).getBoundingClientRect().bottom));
-    // On mobile the sole stops just below the final line of the biography.
-    const stop = mobile
-      ? Math.min(foot, informationBottom + 12)
-      : Math.min(foot, Math.max(260 * scale, informationBottom + 18));
-    geometry = { foot, stop, gap, travel: Math.max(0, foot - stop) };
-    const details = sections.map(section => section.querySelector('.project-details'));
-    const tall = details.map(detail => mobile && detail.offsetHeight > (measuredHeight - stop) * .7);
-
-    root.style.setProperty('--project-start', `${start}px`);
-    root.style.setProperty('--figure-foot', `${foot}px`);
-    root.style.setProperty('--figure-travel', `${geometry.travel}px`);
-    root.style.setProperty('--caption-top', `${stop + gap}px`);
-    details.forEach((detail, i) => { detail.dataset.tall = String(tall[i]); });
-
-    // Cache document coordinates after the layout change, never during scroll.
-    const y = window.scrollY;
-    sectionBounds = sections.map(section => {
+  function requestPaint() {
+    if (!pending) { pending = true; requestAnimationFrame(paint); }
+  }
+  function updateIndex(top) {
+    // Count only the part of each project visible below the moving header.
+    const bottom = window.innerHeight;
+    let active = sections[0], largest = 0;
+    for (const section of sections) {
       const box = section.getBoundingClientRect();
-      const details = section.querySelector('.project-details');
-      return { id: section.id, top: box.top + y, bottom: box.bottom + y, details, detailsHeight: details.offsetHeight };
-    });
-  }
-
-  function update() {
-    frame = 0;
-    if (needsMeasure) {
-      needsMeasure = false;
-      measure();
+      const visible = Math.min(bottom, box.bottom) - Math.max(top, box.top);
+      if (visible > largest + .5) {
+        active = section;
+        largest = visible;
+      }
     }
-    render();
+    if (scrollY > 0 && scrollY + bottom >= root.scrollHeight - 1) {
+      active = sections[sections.length - 1];
+    }
+    if (current === active) return;
+    current = active;
+    for (const link of links) {
+      if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
   }
-  function requestRender() {
-    if (mobileQuery.matches) return;
-    if (!frame) frame = requestAnimationFrame(update);
+  function paint() {
+    pending = false;
+    const shift = Math.min(travel, Math.max(0, scrollY));
+    updateIndex(fixed.matches ? foot - shift : 0);
+    root.style.setProperty('--shift', shift + 'px');
   }
-  function requestMeasure() {
-    needsMeasure = true;
-    requestRender();
+  function measure() {
+    lastY = scrollY;
+    delete root.dataset.dividers;
+    if (fixed.matches) {
+      document.querySelector('.project-mask').after(figure);
+    } else start.append(figure);
+    const bottom = Math.max(...['.information','.navigation-layer'].map(s => {
+      const rect = document.querySelector(s).getBoundingClientRect();
+      return rect.bottom + (fixed.matches ? 0 : scrollY);
+    }));
+    root.style.setProperty('--header-size', bottom + 32 + 'px');
+    foot = root.clientWidth * 681.105 / 1635.56;
+    root.style.setProperty('--foot', foot + 'px');
+    const stop = fixed.matches ? Math.min(foot, bottom + root.clientWidth * .017) : 0;
+    travel = fixed.matches ? foot - stop : 0;
+    root.style.setProperty('--stop', stop + 'px');
+    paint();
   }
-  window.addEventListener('scroll', requestRender, { passive: true });
-  window.addEventListener('resize', () => {
-    // Safari's collapsing address bar changes height during scroll. Keeping the
-    // mobile stop stable avoids jumping captions while the bar animates.
-    if (root.clientWidth !== measuredWidth ||
-        (!mobileQuery.matches && window.innerHeight !== measuredHeight)) requestMeasure();
-  }, { passive: true });
-  window.addEventListener('orientationchange', requestMeasure, { passive: true });
-  mobileQuery.addEventListener('change', () => { syncCaptions(); requestMeasure(); });
-  document.fonts.ready.then(requestMeasure);
-  window.addEventListener('load', requestMeasure, { once: true });
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', event => {
-      if (mobileQuery.matches) return;
-      const target = document.getElementById(link.hash.slice(1));
-      if (!target) return;
-      event.preventDefault();
-      if (needsMeasure) update();
-      const top = window.scrollY + target.getBoundingClientRect().top - geometry.stop - geometry.gap;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
-      target.focus({ preventScroll: true });
+  window.addEventListener('scroll', onScroll, {passive:true});
+  document.addEventListener('scrollend', showDividers);
+  window.addEventListener('resize',measure);
+  document.fonts.ready.then(measure);
+  measure();
+  sections.forEach(section => {
+    const btn = section.querySelector('.caption-toggle');
+    const caption = section.querySelector('.project-caption');
+    btn.addEventListener('click', () => {
+      const open = caption.hidden;
+      section.dataset.captionOpen = String(open);
+      btn.setAttribute('aria-expanded',String(open));
+      btn.textContent = open ? '[−]' : '[...]';
+      caption.hidden = !open;
     });
   });
-  update();
+  const observer = new ResizeObserver(requestPaint);
+  sections.forEach(section => observer.observe(section));
+  window.addEventListener('pageshow', requestPaint);
 })();
