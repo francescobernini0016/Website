@@ -7,6 +7,14 @@
   const links = [...document.querySelectorAll('.project-index a')];
   let foot = 0, travel = 0, pending = false, current = null;
   let lastY = scrollY, settleTimer;
+  // Snap the nominal 1 CSS px rule to whole device pixels at fractional zoom.
+  function sizeDividers() {
+    const ratio = window.devicePixelRatio || 1;
+    const pixels = Math.max(1, Math.round(ratio));
+    root.style.setProperty('--divider-width', pixels / ratio + 'px');
+    matchMedia('(resolution: ' + ratio + 'dppx)').addEventListener('change', sizeDividers, {once:true});
+  }
+  sizeDividers();
   function showDividers() {
     clearTimeout(settleTimer);
     if (root.dataset.dividers === 'hidden') root.dataset.dividers = 'restore';
