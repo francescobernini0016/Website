@@ -58,9 +58,9 @@ a:focus-visible,button:focus-visible,.project-gallery:focus-visible{outline:1px 
 .figure img{display:block;width:100%;height:auto}
 .scroll-start{height:var(--foot);scroll-snap-align:start}
 .project{position:relative;display:grid;grid-template-columns:23.881% 1fr;align-items:start;padding-top:var(--inset);scroll-snap-align:start;outline:none}
-.project-mask::after,.project::before{
+.project-mask::after,.project::before,.project-credits > div::before{
   content:"";position:absolute;inset:0 var(--margin) auto;
-  height:1pt;background:#1a1a1a;pointer-events:none
+  height:1px;background:#1a1a1a;pointer-events:none
 }
 .project-mask::after{top:var(--foot)}
 .project+.project{margin-top:calc(2 * var(--line))}
@@ -87,10 +87,7 @@ picture,.project-photo img{display:block;height:100%;width:auto;max-width:none}
   position:relative;display:grid;grid-template-columns:38.12% minmax(0,1fr);
   padding-block:.216667em;overflow-wrap:anywhere
 }
-.project-credits > div::before{
-  content:"";position:absolute;inset:0 0 auto;height:1px;
-  transform-origin:top;transform:scaleY(.644);background:#1a1a1a
-}
+.project-credits > div::before{inset-inline:0}
 .project-credits dt{padding-right:.6em}
 .project-credits dd{margin:0}
 .project-credits dd span{display:inline-block}
